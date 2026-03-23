@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var windows: [BlackoutWindow] = []
     private var globalClickMonitor: Any?
     private var localClickMonitor: Any?
+    private var localKeyMonitor: Any?
     private var globalMotionMonitor: Any?
     private var localMotionMonitor: Any?
     private var appNotificationObservers: [NSObjectProtocol] = []
@@ -46,13 +47,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         createWindows()
         applyPresentationOptions()
         hideCursor()
+        installKeyboardMonitor()
         installReassertionObservers()
         scheduleInitialCursorRehide()
         startTopmostTimer()
 
         // Avoid quitting immediately from the mouse click used to launch the app.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
-            self?.installEventMonitors()
+            self?.installPointerEventMonitors()
         }
     }
 
@@ -68,6 +70,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         if let localClickMonitor {
             NSEvent.removeMonitor(localClickMonitor)
+        }
+        if let localKeyMonitor {
+            NSEvent.removeMonitor(localKeyMonitor)
         }
         if let globalMotionMonitor {
             NSEvent.removeMonitor(globalMotionMonitor)
@@ -96,7 +101,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func installEventMonitors() {
+    private func installKeyboardMonitor() {
+        let keyboardMask: NSEvent.EventTypeMask = [.keyDown, .keyUp, .flagsChanged, .systemDefined]
+
+        localKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: keyboardMask) { [weak self] event in
+            if event.type == .keyDown, event.keyCode == 53 {
+                self?.quit()
+            }
+            return nil
+        }
+    }
+
+    private func installPointerEventMonitors() {
         let clickMask: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown, .otherMouseDown]
         let motionMask: NSEvent.EventTypeMask = [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .otherMouseDragged, .scrollWheel]
 
@@ -161,8 +177,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func applyPresentationOptions() {
-        // Keep the menu bar and dock hidden while the blackout is active.
-        NSApp.presentationOptions = [.hideDock, .hideMenuBar]
+        // Keep the menu bar and dock hidden while blocking common keyboard-driven app switching.
+        NSApp.presentationOptions = [.hideDock, .hideMenuBar, .disableProcessSwitching, .disableHideApplication, .disableForceQuit]
     }
 
     private func startTopmostTimer() {

@@ -1,41 +1,46 @@
 # OLED Blackout for macOS
 
-`OLED Blackout` turns all your displays fully black in one click, while keeping your Mac running in the background.
+`OLED Blackout` gives you a quick way to turn every connected display fully black while keeping your Mac awake and running.
 
-## Why People Use It
+## Why Use It
 
-- Reduce OLED wear when stepping away for short periods
-- Keep your desktop private in shared spaces
-- Hide visual distractions instantly without putting the Mac to sleep
+- Reduce OLED wear when you step away for a while
+- Hide everything on screen instantly in shared spaces
+- Keep your Mac on without leaving bright windows visible
 
 ## Download
 
-Get the latest app build from the GitHub Releases page:
+Get the latest version here:
 
-- [Download Latest Release](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/latest)
+- [Download the latest release](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/latest)
 
 ## Install
 
-1. Download the latest `.zip` from Releases.
+1. Download the latest `.zip` file from Releases.
 2. Unzip it.
 3. Move `OLEDBlackout.app` to `/Applications`.
-4. Launch once with right-click -> `Open` (needed for unsigned apps).
+4. Open it once with right-click -> `Open` if macOS warns that the app is from an unidentified developer.
 
-## How To Use
+## How It Works
 
-1. Open `OLED Blackout`.
-2. All connected screens go black and the cursor is hidden.
-3. Click once anywhere to exit and return to normal.
+1. Launch `OLED Blackout`.
+2. All connected screens turn black.
+3. The cursor is hidden.
+4. Keyboard input is blocked while the blackout is active, so accidental typing will not affect apps behind the black screen.
 
-## Behavior
+## How To Exit
 
-- Covers all connected displays
-- Hides Dock and menu bar while active
+- Click the mouse once anywhere.
+- Press the `Esc` key.
+
+## What You Can Expect
+
+- Covers all connected displays at the same time
+- Hides the Dock and menu bar while active
 - Stays above normal app windows
-- Exits immediately on mouse click
+- Prevents normal keyboard activity while the blackout is on
 
 ## Notes
 
-- This app is currently unsigned/not notarized.
-- Some system-level macOS dialogs can still appear above any third-party app.
-
+- The app is currently unsigned and not notarized.
+- Some macOS system alerts can still appear above any third-party app.
