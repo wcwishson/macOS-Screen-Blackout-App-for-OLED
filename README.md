@@ -14,6 +14,10 @@ Get the latest version here:
 
 - [Download the latest release](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/latest)
 
+## Latest Update
+
+Version `1.2.1` improves overnight stability on the newest macOS release. The app still keeps the black screen and cursor suppression reinforced while it is running, but it now does that in a cleaner way so long sessions are less likely to crash.
+
 ## Install
 
 1. Download the latest `.zip` file from Releases.
@@ -38,6 +42,7 @@ Get the latest version here:
 - Covers all connected displays at the same time
 - Hides the Dock and menu bar while active
 - Stays above normal app windows
+- Keeps the cursor hidden during long sessions
 - Prevents normal keyboard activity while the blackout is on
 
 ## Notes

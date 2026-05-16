@@ -11,8 +11,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let topmostInterval: TimeInterval = 0.5
     private let cursorRehideThrottle: TimeInterval = 0.05
     private let cursorHardRehideInterval: TimeInterval = 15.0
-    private let maxNSCursorHideDepth = 4096
-    private let maxDisplayCursorHideDepth = 4096
     private let transparentCursor: NSCursor = {
         let image = NSImage(size: NSSize(width: 16, height: 16))
         return NSCursor(image: image, hotSpot: .zero)
@@ -27,8 +25,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var appNotificationObservers: [NSObjectProtocol] = []
     private var workspaceNotificationObservers: [NSObjectProtocol] = []
     private var cursorHidden = false
-    private var nsCursorHideDepth = 0
-    private var displayCursorHideDepth: [CGDirectDisplayID: Int] = [:]
+    private var nsCursorHideState = CursorHideState()
+    private var displayCursorHideStates: [CGDirectDisplayID: CursorHideState] = [:]
     private var lastCursorRehideAt: TimeInterval = 0
     private var lastHardCursorHideAt: TimeInterval = 0
     private var topmostTimer: Timer?
@@ -143,22 +141,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func hideCursor() {
         guard !cursorHidden else { return }
-        pushNSCursorHide()
+        applyNSCursorOperations(nsCursorHideState.beginHiding())
         cursorHidden = true
         lastHardCursorHideAt = ProcessInfo.processInfo.systemUptime
         applyTransparentCursor()
-        hideCursorOnActiveDisplaysIfNeeded(force: true)
+        refreshCursorHidingOnActiveDisplays()
     }
 
     private func forceCursorHiddenIfNeeded() {
         guard cursorHidden else { return }
         let now = ProcessInfo.processInfo.systemUptime
-        if nsCursorHideDepth == 0 || now - lastHardCursorHideAt >= cursorHardRehideInterval {
-            pushNSCursorHide()
-            hideCursorOnActiveDisplaysIfNeeded(force: true)
+        if nsCursorHideState.depth == 0 || now - lastHardCursorHideAt >= cursorHardRehideInterval {
+            applyNSCursorOperations(nsCursorHideState.refreshHiding())
+            refreshCursorHidingOnActiveDisplays()
             lastHardCursorHideAt = now
         } else {
-            hideCursorOnActiveDisplaysIfNeeded(force: false)
+            hideCursorOnNewActiveDisplays()
         }
         applyTransparentCursor()
     }
@@ -166,12 +164,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showCursorIfNeeded() {
         guard cursorHidden else { return }
         showCursorOnTrackedDisplays()
-        displayCursorHideDepth.removeAll()
+        displayCursorHideStates.removeAll()
         NSCursor.arrow.set()
-        while nsCursorHideDepth > 0 {
-            NSCursor.unhide()
-            nsCursorHideDepth -= 1
-        }
+        applyNSCursorOperations(nsCursorHideState.stopHiding())
         lastHardCursorHideAt = 0
         cursorHidden = false
     }
@@ -286,10 +281,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         transparentCursor.set()
     }
 
-    private func pushNSCursorHide() {
-        guard nsCursorHideDepth < maxNSCursorHideDepth else { return }
-        NSCursor.hide()
-        nsCursorHideDepth += 1
+    private func applyNSCursorOperations(_ operations: CursorHideOperations) {
+        for _ in 0..<operations.showCount {
+            NSCursor.unhide()
+        }
+        for _ in 0..<operations.hideCount {
+            NSCursor.hide()
+        }
     }
 
     private func activeDisplayIDs() -> [CGDirectDisplayID] {
@@ -305,23 +303,53 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return displayIDs
     }
 
-    private func hideCursorOnActiveDisplaysIfNeeded(force: Bool) {
-        for displayID in activeDisplayIDs() {
-            let currentDepth = displayCursorHideDepth[displayID, default: 0]
-            guard force || currentDepth == 0 else { continue }
-            guard currentDepth < maxDisplayCursorHideDepth else { continue }
-            if CGDisplayHideCursor(displayID) == .success {
-                displayCursorHideDepth[displayID] = currentDepth + 1
+    private func refreshCursorHidingOnActiveDisplays() {
+        updateDisplayCursorHiding(refreshExistingDisplays: true)
+    }
+
+    private func hideCursorOnNewActiveDisplays() {
+        updateDisplayCursorHiding(refreshExistingDisplays: false)
+    }
+
+    private func updateDisplayCursorHiding(refreshExistingDisplays: Bool) {
+        let activeDisplays = Set(activeDisplayIDs())
+
+        let inactiveDisplays = displayCursorHideStates.keys.filter { !activeDisplays.contains($0) }
+        for displayID in inactiveDisplays {
+            showCursor(on: displayID)
+        }
+
+        for displayID in activeDisplays {
+            var state = displayCursorHideStates[displayID] ?? CursorHideState()
+            let operations = refreshExistingDisplays ? state.refreshHiding() : state.beginHiding()
+            applyDisplayCursorOperations(operations, displayID: displayID)
+
+            if state.depth > 0 {
+                displayCursorHideStates[displayID] = state
+            } else {
+                displayCursorHideStates.removeValue(forKey: displayID)
             }
         }
     }
 
     private func showCursorOnTrackedDisplays() {
-        for (displayID, depth) in displayCursorHideDepth {
-            guard depth > 0 else { continue }
-            for _ in 0..<depth {
-                _ = CGDisplayShowCursor(displayID)
-            }
+        for displayID in Array(displayCursorHideStates.keys) {
+            showCursor(on: displayID)
+        }
+    }
+
+    private func showCursor(on displayID: CGDirectDisplayID) {
+        guard var state = displayCursorHideStates[displayID] else { return }
+        applyDisplayCursorOperations(state.stopHiding(), displayID: displayID)
+        displayCursorHideStates.removeValue(forKey: displayID)
+    }
+
+    private func applyDisplayCursorOperations(_ operations: CursorHideOperations, displayID: CGDirectDisplayID) {
+        for _ in 0..<operations.showCount {
+            _ = CGDisplayShowCursor(displayID)
+        }
+        for _ in 0..<operations.hideCount {
+            _ = CGDisplayHideCursor(displayID)
         }
     }
 }
