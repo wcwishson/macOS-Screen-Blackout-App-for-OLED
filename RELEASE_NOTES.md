@@ -1,6 +1,23 @@
 # Release Notes
 
-The [current release](https://github.com/wcwishson/OLED-Blackout/releases/latest) includes OLED Blackout 1.2.1 for both macOS and Windows.
+The [current release](https://github.com/wcwishson/OLED-Blackout/releases/latest) includes OLED Blackout 1.2.2 for both macOS and Windows.
+
+## OLED Blackout 1.2.2 - 2026-08-10
+
+This update makes the Mac app more dependable when displays sleep, wake, connect, or disconnect. Both platform downloads use version 1.2.2, so there is only one current version to choose.
+
+### What Changed
+
+- Improved Mac reliability during display sleep, wake, and monitor changes.
+- Preserved the always-on-top blackout and hidden pointer after displays become ready again.
+- Reduced the risk of an overnight crash while the Mac is changing its display setup.
+- Windows blackout behavior is unchanged; its version now matches macOS at 1.2.2.
+
+### Included Downloads
+
+- `OLEDBlackout-v1.2.2-macOS-universal.zip` works on Apple Silicon and Intel Macs.
+- `ScreenBlackoutApp-v1.2.2-Windows-x64-self-contained.exe` is the recommended all-in-one Windows build.
+- `ScreenBlackoutApp-v1.2.2-Windows-x64-framework-dependent.exe` is the smaller Windows build for PCs with the .NET 9 Windows Desktop Runtime.
 
 ## OLED Blackout 1.2.1 - 2026-08-10
 

@@ -10,9 +10,11 @@ The app displays black pixels. It does not power off the monitors or put the com
 
 | Platform | Current version | File |
 | --- | --- | --- |
-| macOS | 1.2.1 | `OLEDBlackout-v1.2.1-macOS-universal.zip` |
-| Windows | 1.2.1 | `ScreenBlackoutApp-v1.2.1-Windows-x64-self-contained.exe` |
-| Windows with .NET 9 already installed | 1.2.1 | `ScreenBlackoutApp-v1.2.1-Windows-x64-framework-dependent.exe` |
+| macOS | 1.2.2 | `OLEDBlackout-v1.2.2-macOS-universal.zip` |
+| Windows | 1.2.2 | `ScreenBlackoutApp-v1.2.2-Windows-x64-self-contained.exe` |
+| Windows with .NET 9 already installed | 1.2.2 | `ScreenBlackoutApp-v1.2.2-Windows-x64-framework-dependent.exe` |
+
+Both platforms use the same release number. When an update mainly affects one platform, the other platform still receives the matching version number so there is only one current version to choose.
 
 For Windows, the self-contained download is recommended. It includes everything needed to run the app. A much smaller download is also available for PCs that already have the .NET 9 Windows Desktop Runtime.
 
@@ -34,7 +36,7 @@ For Windows, the self-contained download is recommended. It includes everything 
 
 ## Install On macOS
 
-1. Download `OLEDBlackout-v1.2.1-macOS-universal.zip`.
+1. Download `OLEDBlackout-v1.2.2-macOS-universal.zip`.
 2. Unzip it and move `OLEDBlackout.app` to `/Applications`.
 3. If macOS warns that the app is from an unidentified developer, right-click the app and choose `Open` the first time.
 
@@ -42,7 +44,7 @@ The macOS app is currently unsigned and not notarized.
 
 ## Install On Windows
 
-1. Download `ScreenBlackoutApp-v1.2.1-Windows-x64-self-contained.exe`.
+1. Download `ScreenBlackoutApp-v1.2.2-Windows-x64-self-contained.exe`.
 2. Place it anywhere convenient, such as the Desktop.
 3. Double-click it whenever you want to black out the displays.
 

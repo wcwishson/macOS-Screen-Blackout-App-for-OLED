@@ -8,11 +8,11 @@ Both Windows versions are available on the [current OLED Blackout release](https
 
 ### Self-contained build
 
-Use `ScreenBlackoutApp-v1.2.1-Windows-x64-self-contained.exe` for the simplest setup. It includes the required .NET runtime and works without installing additional dependencies.
+Use `ScreenBlackoutApp-v1.2.2-Windows-x64-self-contained.exe` for the simplest setup. It includes the required .NET runtime and works without installing additional dependencies.
 
 ### Framework-dependent build
 
-Use `ScreenBlackoutApp-v1.2.1-Windows-x64-framework-dependent.exe` only when the PC already has the .NET 9 Windows Desktop Runtime. This version is much smaller but cannot run without that runtime.
+Use `ScreenBlackoutApp-v1.2.2-Windows-x64-framework-dependent.exe` only when the PC already has the .NET 9 Windows Desktop Runtime. This version is much smaller but cannot run without that runtime.
 
 ## Use The App
 
