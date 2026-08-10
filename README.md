@@ -1,51 +1,61 @@
-# OLED Blackout for macOS
+# OLED Blackout for macOS and Windows
 
-`OLED Blackout` gives you a quick way to turn every connected display fully black while keeping your Mac awake and running.
+OLED Blackout covers every connected display with pure black while your computer stays awake and running. Launch it when you want to reduce OLED wear, hide bright windows, or leave the computer running without illuminated screens.
 
-## Why Use It
-
-- Reduce OLED wear when you step away for a while
-- Hide everything on screen instantly in shared spaces
-- Keep your Mac on without leaving bright windows visible
+The app displays black pixels. It does not power off the monitors or put the computer to sleep.
 
 ## Download
 
-Get the latest version here:
+| Platform | Current version | Download |
+| --- | --- | --- |
+| macOS | 1.2.1 | [Download the universal macOS release](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/tag/v1.2.1) |
+| Windows | 1.0.0 | [Download the Windows release](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/tag/windows-v1.0.0) |
 
-- [Download the latest release](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/latest)
+For Windows, the self-contained download is recommended. It includes everything needed to run the app. A much smaller download is also available for PCs that already have the .NET 9 Windows Desktop Runtime.
 
-## Latest Update
+## How To Use It
 
-Version `1.2.1` improves overnight stability on the newest macOS release. The app still keeps the black screen and cursor suppression reinforced while it is running, but it now does that in a cleaner way so long sessions are less likely to crash.
+1. Launch OLED Blackout.
+2. Every connected display becomes fully black.
+3. Move the mouse normally if needed; the pointer remains hidden over the blackout.
+4. Click any mouse button once or press `Esc` to quit.
 
-## Install
-
-1. Download the latest `.zip` file from Releases.
-2. Unzip it.
-3. Move `OLEDBlackout.app` to `/Applications`.
-4. Open it once with right-click -> `Open` if macOS warns that the app is from an unidentified developer.
-
-## How It Works
-
-1. Launch `OLED Blackout`.
-2. All connected screens turn black.
-3. The cursor is hidden.
-4. Keyboard input is blocked while the blackout is active, so accidental typing will not affect apps behind the black screen.
-
-## How To Exit
-
-- Click the mouse once anywhere.
-- Press the `Esc` key.
-
-## What You Can Expect
+## What It Does
 
 - Covers all connected displays at the same time
-- Hides the Dock and menu bar while active
-- Stays above normal app windows
-- Keeps the cursor hidden during long sessions
-- Prevents normal keyboard activity while the blackout is on
+- Uses pure black, borderless full-screen windows
+- Keeps the blackout above normal application windows
+- Hides the mouse pointer while active
+- Quits immediately with one mouse click or the `Esc` key
+- Requires no account, network connection, or background service
 
-## Notes
+## Install On macOS
 
-- The app is currently unsigned and not notarized.
-- Some macOS system alerts can still appear above any third-party app.
+1. Download `OLEDBlackout-v1.2.1-macOS-universal.zip`.
+2. Unzip it and move `OLEDBlackout.app` to `/Applications`.
+3. If macOS warns that the app is from an unidentified developer, right-click the app and choose `Open` the first time.
+
+The macOS app is currently unsigned and not notarized.
+
+## Install On Windows
+
+1. Download `ScreenBlackoutApp-v1.0.0-Windows-x64-self-contained.exe`.
+2. Place it anywhere convenient, such as the Desktop.
+3. Double-click it whenever you want to black out the displays.
+
+The Windows app requires no installer or administrator access. It is currently unsigned, so Microsoft Defender SmartScreen may ask you to confirm the first launch.
+
+## Platform Notes
+
+- macOS security alerts and Windows secure-desktop prompts can appear above third-party blackout windows by design.
+- On Windows, `Esc` and the Windows keys are handled by the blackout app. Other keyboard input may still reach the application that was active before blackout mode.
+- Connecting or disconnecting a monitor while blackout mode is already active may require restarting the app.
+
+## Source Code
+
+- macOS app: [`OLEDBlackout/`](OLEDBlackout/)
+- macOS tests: [`Tests/`](Tests/)
+- Windows app: [`windows/ScreenBlackoutApp/`](windows/ScreenBlackoutApp/)
+- Release history: [`RELEASE_NOTES.md`](RELEASE_NOTES.md)
+
+The [Windows README](windows/ScreenBlackoutApp/README.md) includes build commands and details about the two Windows packages.

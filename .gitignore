@@ -1,3 +1,4 @@
+# macOS / Xcode
 .DS_Store
 build/
 dist/
@@ -5,3 +6,14 @@ OLEDBlackout.app/
 .codex/
 *.xcuserstate
 xcuserdata/
+
+# Windows / .NET
+**/bin/
+**/obj/
+**/publish/
+**/publish_standalone/
+.vs/
+*.user
+*.pdb
+*.log
+TestResults/
