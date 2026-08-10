@@ -14,6 +14,7 @@ final class BlackoutWindow: NSWindow {
         isOpaque = true
         backgroundColor = .black
         hasShadow = false
+        isReleasedWhenClosed = false
         ignoresMouseEvents = false
         acceptsMouseMovedEvents = true
         isMovableByWindowBackground = false

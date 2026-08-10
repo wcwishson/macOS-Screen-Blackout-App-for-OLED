@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		E63B3FB2D7AA40F58090F736 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E4C52732D934465B4D91D5A /* AppDelegate.swift */; };
 		65AE93B6E18E41C98B953C67 /* CursorHideState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D593FC2ED9F94597A587806D /* CursorHideState.swift */; };
+		B174F0BDE04B4372B14D35A8 /* DisplayTransitionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F8CB517360A4E26BC5A6D9A /* DisplayTransitionState.swift */; };
 		30C78216335E497B8288D996 /* BlackoutWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94AEF92AD34A409DA2D24094 /* BlackoutWindow.swift */; };
 		B3752869D5284EF88BE1D508 /* BlackoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21195BC4340A4F5EBD95CDE2 /* BlackoutView.swift */; };
 		7FF6F6C46E844528A7422146 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 647BDC9375D843188771FA61 /* main.swift */; };
@@ -19,6 +20,7 @@
 /* Begin PBXFileReference section */
 		1E4C52732D934465B4D91D5A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D593FC2ED9F94597A587806D /* CursorHideState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorHideState.swift; sourceTree = "<group>"; };
+		5F8CB517360A4E26BC5A6D9A /* DisplayTransitionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayTransitionState.swift; sourceTree = "<group>"; };
 		94AEF92AD34A409DA2D24094 /* BlackoutWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackoutWindow.swift; sourceTree = "<group>"; };
 		21195BC4340A4F5EBD95CDE2 /* BlackoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackoutView.swift; sourceTree = "<group>"; };
 		647BDC9375D843188771FA61 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
@@ -56,6 +58,7 @@
 				647BDC9375D843188771FA61 /* main.swift */,
 				1E4C52732D934465B4D91D5A /* AppDelegate.swift */,
 				D593FC2ED9F94597A587806D /* CursorHideState.swift */,
+				5F8CB517360A4E26BC5A6D9A /* DisplayTransitionState.swift */,
 				94AEF92AD34A409DA2D24094 /* BlackoutWindow.swift */,
 				21195BC4340A4F5EBD95CDE2 /* BlackoutView.swift */,
 				5E27C6CBE12649E2A58366CB /* Info.plist */,
@@ -141,6 +144,7 @@
 				7FF6F6C46E844528A7422146 /* main.swift in Sources */,
 				E63B3FB2D7AA40F58090F736 /* AppDelegate.swift in Sources */,
 				65AE93B6E18E41C98B953C67 /* CursorHideState.swift in Sources */,
+				B174F0BDE04B4372B14D35A8 /* DisplayTransitionState.swift in Sources */,
 				30C78216335E497B8288D996 /* BlackoutWindow.swift in Sources */,
 				B3752869D5284EF88BE1D508 /* BlackoutView.swift in Sources */,
 			);

@@ -11,6 +11,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let topmostInterval: TimeInterval = 0.5
     private let cursorRehideThrottle: TimeInterval = 0.05
     private let cursorHardRehideInterval: TimeInterval = 15.0
+    private let displayRebuildDelay: TimeInterval = 0.75
     private let transparentCursor: NSCursor = {
         let image = NSImage(size: NSSize(width: 16, height: 16))
         return NSCursor(image: image, hotSpot: .zero)
@@ -31,6 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var lastHardCursorHideAt: TimeInterval = 0
     private var topmostTimer: Timer?
     private var processActivity: NSObjectProtocol?
+    private var displayTransitionState = DisplayTransitionState()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Remove menu to avoid keyboard shortcuts like Cmd+Q.
@@ -42,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
 
         NSApp.activate(ignoringOtherApps: true)
-        createWindows()
+        createWindows(for: NSScreen.screens)
         applyPresentationOptions()
         hideCursor()
         installKeyboardMonitor()
@@ -88,11 +90,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         workspaceNotificationObservers.removeAll()
     }
 
-    private func createWindows() {
+    private func createWindows(for screens: [NSScreen]) {
         windows.forEach { $0.close() }
         windows.removeAll(keepingCapacity: true)
 
-        for screen in NSScreen.screens {
+        for screen in screens {
             let window = BlackoutWindow(screen: screen, level: desiredWindowLevel)
             window.makeKeyAndOrderFront(nil)
             windows.append(window)
@@ -149,7 +151,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func forceCursorHiddenIfNeeded() {
-        guard cursorHidden else { return }
+        guard cursorHidden, displayTransitionState.allowsReassertion else { return }
         let now = ProcessInfo.processInfo.systemUptime
         if nsCursorHideState.depth == 0 || now - lastHardCursorHideAt >= cursorHardRehideInterval {
             applyNSCursorOperations(nsCursorHideState.refreshHiding())
@@ -191,6 +193,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func reassertTopmost() {
+        guard displayTransitionState.allowsReassertion else { return }
         applyPresentationOptions()
         forceCursorHiddenIfNeeded()
         for window in windows {
@@ -244,8 +247,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             object: NSApp,
             queue: .main
         ) { [weak self] _ in
-            self?.createWindows()
-            self?.reassertTopmost()
+            self?.beginDisplayReconfiguration()
         }
 
         let spaceObserver = workspaceCenter.addObserver(
@@ -261,8 +263,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            self?.createWindows()
-            self?.reassertTopmost()
+            self?.handleScreensDidWake()
+        }
+
+        let screensDidSleepObserver = workspaceCenter.addObserver(
+            forName: NSWorkspace.screensDidSleepNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.handleScreensDidSleep()
         }
 
         let sessionDidBecomeActiveObserver = workspaceCenter.addObserver(
@@ -274,7 +283,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         appNotificationObservers = [appDidResignObserver, appDidBecomeObserver, screenParamsObserver]
-        workspaceNotificationObservers = [spaceObserver, screensDidWakeObserver, sessionDidBecomeActiveObserver]
+        workspaceNotificationObservers = [
+            spaceObserver,
+            screensDidWakeObserver,
+            screensDidSleepObserver,
+            sessionDidBecomeActiveObserver,
+        ]
+    }
+
+    private func beginDisplayReconfiguration() {
+        stopTopmostTimer()
+        let generation = displayTransitionState.beginReconfiguration()
+        scheduleDisplayRebuild(generation: generation)
+    }
+
+    private func handleScreensDidSleep() {
+        stopTopmostTimer()
+        displayTransitionState.screensDidSleep()
+    }
+
+    private func handleScreensDidWake() {
+        stopTopmostTimer()
+        let generation = displayTransitionState.screensDidWake()
+        scheduleDisplayRebuild(generation: generation)
+    }
+
+    private func scheduleDisplayRebuild(generation: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + displayRebuildDelay) { [weak self] in
+            self?.finishDisplayRebuild(generation: generation)
+        }
+    }
+
+    private func finishDisplayRebuild(generation: Int) {
+        guard displayTransitionState.permitsRebuild(generation: generation) else { return }
+        let screens = activeScreens()
+        guard !screens.isEmpty else { return }
+
+        createWindows(for: screens)
+        guard displayTransitionState.finishRebuild(generation: generation) else { return }
+        startTopmostTimer()
+        reassertTopmost()
     }
 
     private func applyTransparentCursor() {
@@ -291,16 +339,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func activeDisplayIDs() -> [CGDirectDisplayID] {
-        let displayIDs = NSScreen.screens.compactMap { screen -> CGDirectDisplayID? in
+        var displayCount: UInt32 = 0
+        guard CGGetActiveDisplayList(0, nil, &displayCount) == .success, displayCount > 0 else {
+            return []
+        }
+
+        var displayIDs = [CGDirectDisplayID](repeating: 0, count: Int(displayCount))
+        guard CGGetActiveDisplayList(displayCount, &displayIDs, &displayCount) == .success else {
+            return []
+        }
+        return Array(displayIDs.prefix(Int(displayCount)))
+    }
+
+    private func activeScreens() -> [NSScreen] {
+        let activeDisplayIDs = Set(activeDisplayIDs())
+        return NSScreen.screens.filter { screen in
             guard let screenNumber = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else {
-                return nil
+                return false
             }
-            return CGDirectDisplayID(screenNumber.uint32Value)
+            return activeDisplayIDs.contains(CGDirectDisplayID(screenNumber.uint32Value))
         }
-        if displayIDs.isEmpty {
-            return [CGMainDisplayID()]
-        }
-        return displayIDs
     }
 
     private func refreshCursorHidingOnActiveDisplays() {
@@ -316,7 +374,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let inactiveDisplays = displayCursorHideStates.keys.filter { !activeDisplays.contains($0) }
         for displayID in inactiveDisplays {
-            showCursor(on: displayID)
+            displayCursorHideStates.removeValue(forKey: displayID)
         }
 
         for displayID in activeDisplays {
@@ -333,8 +391,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func showCursorOnTrackedDisplays() {
+        let activeDisplays = Set(activeDisplayIDs())
         for displayID in Array(displayCursorHideStates.keys) {
-            showCursor(on: displayID)
+            if activeDisplays.contains(displayID) {
+                showCursor(on: displayID)
+            } else {
+                displayCursorHideStates.removeValue(forKey: displayID)
+            }
         }
     }
 

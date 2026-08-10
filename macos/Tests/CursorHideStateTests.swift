@@ -40,6 +40,45 @@ struct CursorHideStateTests {
         expect(nsState.depth == 0, "NS hide depth ends at zero")
         expect(displayState.depth == 0, "display hide depth ends at zero")
 
-        print("CursorHideStateTests passed")
+        var displayTransition = DisplayTransitionState()
+        expect(displayTransition.allowsReassertion, "reassertion starts enabled")
+
+        let firstGeneration = displayTransition.beginReconfiguration()
+        expect(!displayTransition.allowsReassertion, "reassertion pauses during display reconfiguration")
+        expect(
+            displayTransition.permitsRebuild(generation: firstGeneration),
+            "the current display generation can rebuild"
+        )
+
+        let newerGeneration = displayTransition.beginReconfiguration()
+        expect(
+            !displayTransition.permitsRebuild(generation: firstGeneration),
+            "a newer display change invalidates an older delayed rebuild"
+        )
+        expect(
+            displayTransition.permitsRebuild(generation: newerGeneration),
+            "the newest display generation can rebuild"
+        )
+
+        displayTransition.screensDidSleep()
+        expect(!displayTransition.allowsReassertion, "reassertion stays paused while screens sleep")
+        expect(
+            !displayTransition.permitsRebuild(generation: newerGeneration),
+            "sleep cancels a pending delayed rebuild"
+        )
+
+        let wakeGeneration = displayTransition.screensDidWake()
+        expect(!displayTransition.allowsReassertion, "wake waits for a stable display rebuild")
+        expect(
+            displayTransition.finishRebuild(generation: wakeGeneration),
+            "the current wake rebuild can finish"
+        )
+        expect(displayTransition.allowsReassertion, "reassertion resumes after the wake rebuild")
+        expect(
+            !displayTransition.finishRebuild(generation: wakeGeneration),
+            "a completed rebuild cannot run twice"
+        )
+
+        print("State tests passed")
     }
 }
