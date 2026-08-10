@@ -6,10 +6,13 @@ The app displays black pixels. It does not power off the monitors or put the com
 
 ## Download
 
-| Platform | Current version | Download |
+[Open the current release](https://github.com/wcwishson/OLED-Blackout/releases/latest) to choose a macOS or Windows download.
+
+| Platform | Current version | File |
 | --- | --- | --- |
-| macOS | 1.2.1 | [Download the universal macOS release](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/tag/v1.2.1) |
-| Windows | 1.0.0 | [Download the Windows release](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/tag/windows-v1.0.0) |
+| macOS | 1.2.1 | `OLEDBlackout-v1.2.1-macOS-universal.zip` |
+| Windows | 1.0.0 | `ScreenBlackoutApp-v1.0.0-Windows-x64-self-contained.exe` |
+| Windows with .NET 9 already installed | 1.0.0 | `ScreenBlackoutApp-v1.0.0-Windows-x64-framework-dependent.exe` |
 
 For Windows, the self-contained download is recommended. It includes everything needed to run the app. A much smaller download is also available for PCs that already have the .NET 9 Windows Desktop Runtime.
 

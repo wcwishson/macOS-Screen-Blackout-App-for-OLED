@@ -4,6 +4,8 @@ OLED Blackout for Windows turns every connected display pure black while the com
 
 ## Choose A Download
 
+Both Windows versions are available on the [current OLED Blackout release](https://github.com/wcwishson/OLED-Blackout/releases/latest), alongside the macOS app.
+
 ### Self-contained build
 
 Use `ScreenBlackoutApp-v1.0.0-Windows-x64-self-contained.exe` for the simplest setup. It includes the required .NET runtime and works without installing additional dependencies.

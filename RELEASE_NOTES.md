@@ -1,6 +1,18 @@
 # Release Notes
 
-macOS and Windows versions are numbered independently. Existing tags such as `v1.2.1` belong to the macOS app. Windows releases use tags such as `windows-v1.0.0`.
+The [current release](https://github.com/wcwishson/OLED-Blackout/releases/latest) includes macOS and Windows downloads together. App versions remain independent so an unchanged build keeps its original, accurate version number.
+
+## Cross-Platform Release - 2026-08-10
+
+This is the first release that provides both platform apps from one download page.
+
+### Included Downloads
+
+- `OLEDBlackout-v1.2.1-macOS-universal.zip` works on Apple Silicon and Intel Macs.
+- `ScreenBlackoutApp-v1.0.0-Windows-x64-self-contained.exe` is the recommended all-in-one Windows build.
+- `ScreenBlackoutApp-v1.0.0-Windows-x64-framework-dependent.exe` is the smaller Windows build for PCs with the .NET 9 Windows Desktop Runtime.
+
+Earlier platform-specific releases remain available in the [release history](https://github.com/wcwishson/OLED-Blackout/releases).
 
 ## Windows 1.0.0 - 2026-08-10
 
@@ -47,6 +59,6 @@ This update improves reliability for people who leave OLED Blackout running for 
 
 ## Earlier macOS Releases
 
-- [macOS 1.2.0](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/tag/v1.2.0) added `Esc` exit and keyboard-safe blackout controls.
-- [macOS 1.1.0](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/tag/v1.1.0) improved cursor suppression and topmost reinforcement.
-- [macOS 1.0.0](https://github.com/wcwishson/macOS-Screen-Blackout-App-for-OLED/releases/tag/v1.0.0) was the initial Apple Silicon release.
+- [macOS 1.2.0](https://github.com/wcwishson/OLED-Blackout/releases/tag/v1.2.0) added `Esc` exit and keyboard-safe blackout controls.
+- [macOS 1.1.0](https://github.com/wcwishson/OLED-Blackout/releases/tag/v1.1.0) improved cursor suppression and topmost reinforcement.
+- [macOS 1.0.0](https://github.com/wcwishson/OLED-Blackout/releases/tag/v1.0.0) was the initial Apple Silicon release.
