@@ -11,8 +11,8 @@ The app displays black pixels. It does not power off the monitors or put the com
 | Platform | Current version | File |
 | --- | --- | --- |
 | macOS | 1.2.1 | `OLEDBlackout-v1.2.1-macOS-universal.zip` |
-| Windows | 1.0.0 | `ScreenBlackoutApp-v1.0.0-Windows-x64-self-contained.exe` |
-| Windows with .NET 9 already installed | 1.0.0 | `ScreenBlackoutApp-v1.0.0-Windows-x64-framework-dependent.exe` |
+| Windows | 1.2.1 | `ScreenBlackoutApp-v1.2.1-Windows-x64-self-contained.exe` |
+| Windows with .NET 9 already installed | 1.2.1 | `ScreenBlackoutApp-v1.2.1-Windows-x64-framework-dependent.exe` |
 
 For Windows, the self-contained download is recommended. It includes everything needed to run the app. A much smaller download is also available for PCs that already have the .NET 9 Windows Desktop Runtime.
 
@@ -42,7 +42,7 @@ The macOS app is currently unsigned and not notarized.
 
 ## Install On Windows
 
-1. Download `ScreenBlackoutApp-v1.0.0-Windows-x64-self-contained.exe`.
+1. Download `ScreenBlackoutApp-v1.2.1-Windows-x64-self-contained.exe`.
 2. Place it anywhere convenient, such as the Desktop.
 3. Double-click it whenever you want to black out the displays.
 
@@ -56,9 +56,8 @@ The Windows app requires no installer or administrator access. It is currently u
 
 ## Source Code
 
-- macOS app: [`OLEDBlackout/`](OLEDBlackout/)
-- macOS tests: [`Tests/`](Tests/)
-- Windows app: [`windows/ScreenBlackoutApp/`](windows/ScreenBlackoutApp/)
+- macOS app, Xcode project, and tests: [`macos/`](macos/)
+- Windows app and solution: [`windows/`](windows/)
 - Release history: [`RELEASE_NOTES.md`](RELEASE_NOTES.md)
 
 The [Windows README](windows/ScreenBlackoutApp/README.md) includes build commands and details about the two Windows packages.

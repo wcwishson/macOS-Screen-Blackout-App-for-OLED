@@ -1,16 +1,18 @@
 # Release Notes
 
-The [current release](https://github.com/wcwishson/OLED-Blackout/releases/latest) includes macOS and Windows downloads together. App versions remain independent so an unchanged build keeps its original, accurate version number.
+The [current release](https://github.com/wcwishson/OLED-Blackout/releases/latest) includes OLED Blackout 1.2.1 for both macOS and Windows.
 
-## Cross-Platform Release - 2026-08-10
+## OLED Blackout 1.2.1 - 2026-08-10
 
-This is the first release that provides both platform apps from one download page.
+Both platform apps now use the same version number and are available from one download page.
 
 ### Included Downloads
 
 - `OLEDBlackout-v1.2.1-macOS-universal.zip` works on Apple Silicon and Intel Macs.
-- `ScreenBlackoutApp-v1.0.0-Windows-x64-self-contained.exe` is the recommended all-in-one Windows build.
-- `ScreenBlackoutApp-v1.0.0-Windows-x64-framework-dependent.exe` is the smaller Windows build for PCs with the .NET 9 Windows Desktop Runtime.
+- `ScreenBlackoutApp-v1.2.1-Windows-x64-self-contained.exe` is the recommended all-in-one Windows build.
+- `ScreenBlackoutApp-v1.2.1-Windows-x64-framework-dependent.exe` is the smaller Windows build for PCs with the .NET 9 Windows Desktop Runtime.
+
+The Windows version is now 1.2.1 to match macOS. Its blackout behavior is unchanged. Source code is grouped into matching `macos/` and `windows/` directories.
 
 Earlier platform-specific releases remain available in the [release history](https://github.com/wcwishson/OLED-Blackout/releases).
 
